@@ -1,0 +1,121 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://www.example.com",
+  "final_url": "https://www.example.com/",
+  "generated_at": "2026-06-03T08:29:50Z",
+  "final_score": 38,
+  "raw_final_score": 50,
+  "band": "critical",
+  "policy_alignment_score": 65,
+  "raw_policy_alignment_score": 95,
+  "tracking_privacy_score": 96,
+  "confidence": 0.5,
+  "legal_coverage_score": 0.0,
+  "audit_coverage_score": 1.0,
+  "overall_alignment": "unknown",
+  "summary": "The site scan is incomplete as no privacy policy or terms of service documents were identified, preventing a full compliance assessment.",
+  "components": [
+    {
+      "id": "transparency",
+      "label": "Transparency and disclosure",
+      "score": 0,
+      "weight": 0.4,
+      "weighted_score": 0.0
+    },
+    {
+      "id": "consent_compliance",
+      "label": "Lawfulness and consent compliance",
+      "score": 100,
+      "weight": 0.2,
+      "weighted_score": 20.0
+    },
+    {
+      "id": "data_minimization",
+      "label": "Data minimization",
+      "score": 100,
+      "weight": 0.15,
+      "weighted_score": 15.0
+    },
+    {
+      "id": "profiling_risk",
+      "label": "Profiling and automated decision risk",
+      "score": 100,
+      "weight": 0.1,
+      "weighted_score": 10.0
+    },
+    {
+      "id": "third_party_sharing",
+      "label": "Third-party sharing and transfers",
+      "score": 50,
+      "weight": 0.1,
+      "weighted_score": 5.0
+    },
+    {
+      "id": "user_rights",
+      "label": "User rights coverage",
+      "score": 0,
+      "weight": 0.05,
+      "weighted_score": 0.0
+    }
+  ],
+  "findings": [
+    {
+      "id": "policy_alignment_1_transparency",
+      "topic": "transparency",
+      "status": "insufficient_policy",
+      "severity": "medium",
+      "confidence": 1.0,
+      "penalty": 5.0,
+      "policy_claim": "No privacy policy or terms of service document was identified.",
+      "observed_behavior": "The site was audited, but no legal documentation was found to review.",
+      "rationale": "GDPR requires transparency regarding data processing. The absence of a privacy policy makes it impossible to verify compliance with transparency, purpose limitation, and other requirements.",
+      "legal_finding_ids": [
+        "missing_privacy_policy"
+      ],
+      "audit_signal_keys": [
+        "document_types_missing_or_blocked"
+      ]
+    }
+  ],
+  "score_modifiers": [
+    {
+      "id": "severity_calibration_v2",
+      "label": "Observed policy issues weigh more heavily than a linear score drop.",
+      "amplify_policy_alignment_gap": 1.25,
+      "amplify_final_score_gap": 1.25
+    },
+    {
+      "id": "legal_coverage_no_accepted_documents",
+      "label": "No accepted legal documents were available for policy comparison.",
+      "cap_policy_alignment_score": 65,
+      "cap_final_score": 74,
+      "cap_confidence": 0.5
+    },
+    {
+      "id": "confidence_very_low",
+      "label": "Very low confidence caps final score and band.",
+      "cap_final_score": 74
+    }
+  ],
+  "llm_meta": {
+    "prompt_input_schema": "policy_compliance_input.v1",
+    "prompt_version": "policy-compliance-v1",
+    "stage": "policy_compliance",
+    "generation_mode": "structured",
+    "used_model": "gemini-3.1-flash-lite",
+    "primary_model": "gemini-3.1-flash-lite",
+    "model_chain": [
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "api_outcome": "ok",
+    "retry_attempts": 0,
+    "fallback_chain_index": 0
+  }
+}

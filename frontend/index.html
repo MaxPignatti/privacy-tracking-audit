@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Privacy & tracking audit demo — legal policy scan vs observed site behavior."
+    />
+    <title>Site Tracking Audit — Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">PignattiTerzi</span>
+            <span class="brand-sub">Tracking & policy audit</span>
+          </span>
+        </a>
+
+        <form id="scan-form" class="scan-form" autocomplete="off">
+          <div class="scan-field">
+            <label class="site-picker-label" for="scan-url">Scan website</label>
+            <div class="scan-row">
+              <input
+                id="scan-url"
+                class="scan-input"
+                type="url"
+                name="url"
+                placeholder="https://www.example.com"
+                spellcheck="false"
+                required
+              />
+              <button type="submit" id="scan-submit" class="btn-primary">Scan</button>
+            </div>
+            <p id="scan-hint" class="scan-hint" hidden></p>
+          </div>
+        </form>
+
+        <div class="header-controls">
+          <label class="site-picker-label" for="site-select">Saved</label>
+          <select id="site-select" class="site-select" aria-label="Select scanned site"></select>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" class="app" hidden>
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Demo dashboard</p>
+          <h1 class="hero-title" id="hero-title">—</h1>
+          <p class="hero-url" id="hero-url"></p>
+          <p class="hero-summary" id="hero-summary"></p>
+          <div class="meta-strip" id="meta-strip"></div>
+        </div>
+        <div class="hero-scores" id="hero-scores"></div>
+      </section>
+
+      <nav class="tab-nav" role="tablist" aria-label="Report sections">
+        <button type="button" role="tab" class="tab active" data-tab="overview" aria-selected="true">
+          Overview
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="alignment" aria-selected="false">
+          Policy alignment
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="tracking" aria-selected="false">
+          Tracking audit
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="legal" aria-selected="false">
+          Legal scan
+        </button>
+      </nav>
+
+      <div class="tab-panels">
+        <section id="panel-overview" class="tab-panel active" role="tabpanel"></section>
+        <section id="panel-alignment" class="tab-panel" role="tabpanel" hidden></section>
+        <section id="panel-tracking" class="tab-panel" role="tabpanel" hidden></section>
+        <section id="panel-legal" class="tab-panel" role="tabpanel" hidden></section>
+      </div>
+    </main>
+
+    <div id="loading" class="state-screen" role="status" aria-live="polite">
+      <div class="state-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-message">Loading audit data…</p>
+        <pre id="scan-log" class="scan-log" hidden></pre>
+      </div>
+    </div>
+
+    <div id="error" class="state-screen error-screen" role="alert" hidden>
+      <div class="state-card">
+        <h2>Could not load report</h2>
+        <p id="error-message"></p>
+        <p class="hint" id="error-hint">
+          On Vercel, only pre-scanned sites in the <strong>Saved</strong> dropdown are available.
+          To scan new URLs from the browser, deploy the scan API (see
+          <code>frontend/README.md</code>) or run
+          <code>python scripts/dev_server.py</code> locally.
+        </p>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        Informational demo only — not legal advice. Data produced by
+        <code>backend/legal</code> and <code>backend/tracking_audit</code> pipelines.
+      </p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

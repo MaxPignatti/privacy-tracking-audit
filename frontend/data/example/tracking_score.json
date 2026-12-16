@@ -1,0 +1,57 @@
+{
+  "schema_version": "tracking_score.v2",
+  "source_schema_version": "tracking_audit.v4",
+  "target_url": "https://www.example.com",
+  "final_url": "https://www.example.com/",
+  "generated_at": "2026-06-03T08:29:23Z",
+  "privacy_score": 96,
+  "band": "excellent",
+  "confidence": 1.0,
+  "components": [
+    {
+      "id": "consent_phase_behavior",
+      "label": "Consent & phase behavior",
+      "max_penalty": 25.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "tracker_exposure",
+      "label": "Third-party/tracker exposure",
+      "max_penalty": 20.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "identifiability",
+      "label": "Identifiability & data leakage",
+      "max_penalty": 20.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "storage_cookies",
+      "label": "Storage/cookie practices",
+      "max_penalty": 15.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "security_safeguards",
+      "label": "Security/privacy safeguards",
+      "max_penalty": 10.0,
+      "penalty": 3.5
+    },
+    {
+      "id": "background_scripts",
+      "label": "Background/script behavior",
+      "max_penalty": 10.0,
+      "penalty": 0.0
+    }
+  ],
+  "findings": [
+    {
+      "id": "security_missing_headers",
+      "component": "security_safeguards",
+      "severity": "medium",
+      "penalty": 3.5,
+      "label": "Privacy/security headers missing"
+    }
+  ]
+}

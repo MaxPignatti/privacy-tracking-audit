@@ -1,0 +1,93 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://www.youtube.com",
+  "final_url": "https://www.youtube.com/",
+  "generated_at": "2026-05-30T13:41:08Z",
+  "final_score": 93,
+  "raw_final_score": 93,
+  "band": "excellent",
+  "policy_alignment_score": 100,
+  "raw_policy_alignment_score": 100,
+  "tracking_privacy_score": 81,
+  "confidence": 0.96,
+  "legal_coverage_score": 1.0,
+  "audit_coverage_score": 0.95,
+  "overall_alignment": "aligned",
+  "summary": "The site's observed behavior is consistent with its privacy policy, particularly regarding the cessation of advertising tracking upon user rejection of consent.",
+  "components": [
+    {
+      "id": "policy_alignment",
+      "label": "Policy vs observed behavior alignment",
+      "score": 100,
+      "weight": 0.65,
+      "weighted_score": 65.0
+    },
+    {
+      "id": "tracking_privacy",
+      "label": "Technical tracking privacy score",
+      "score": 81,
+      "weight": 0.35,
+      "weighted_score": 28.35
+    }
+  ],
+  "findings": [
+    {
+      "id": "policy_alignment_1_consent_and_rights",
+      "topic": "consent_and_rights",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 1.0,
+      "penalty": 0.0,
+      "policy_claim": "Se scegli 'Rifiuta tutto', non useremo i cookie per le finalità aggiuntive indicate.",
+      "observed_behavior": "The advertising tracker 'googleads.g.doubleclick.net' was not loaded in the post_reject phase.",
+      "rationale": "The audit confirms that the site respects the user's choice to reject non-essential cookies by omitting advertising trackers in the post-reject phase.",
+      "legal_finding_ids": [
+        "g_consent_withdrawal"
+      ],
+      "audit_signal_keys": [
+        "phases",
+        "phase_diffs"
+      ]
+    },
+    {
+      "id": "policy_alignment_2_profiling",
+      "topic": "profiling",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 0.9,
+      "penalty": 0.0,
+      "policy_claim": "Show personalized ads, depending on your settings",
+      "observed_behavior": "Advertising trackers are loaded only after user acceptance.",
+      "rationale": "The site's behavior of loading advertising trackers only after consent is consistent with the policy claim that personalized ads depend on user settings.",
+      "legal_finding_ids": [
+        "e_data_use_for_ads"
+      ],
+      "audit_signal_keys": [
+        "tracker_classifications",
+        "phases"
+      ]
+    }
+  ],
+  "llm_meta": {
+    "prompt_input_schema": "policy_compliance_input.v1",
+    "prompt_version": "policy-compliance-v1",
+    "stage": "policy_compliance",
+    "generation_mode": "structured",
+    "used_model": "gemini-3.1-flash-lite",
+    "primary_model": "gemini-3.1-flash-lite",
+    "model_chain": [
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "api_outcome": "recovered",
+    "retry_attempts": 1,
+    "api_status_code": 503,
+    "fallback_chain_index": 0
+  }
+}

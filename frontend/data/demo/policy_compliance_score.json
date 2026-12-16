@@ -1,0 +1,70 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://example.com",
+  "final_url": "https://www.example.com/",
+  "generated_at": "2026-05-30T12:03:00Z",
+  "final_score": 62,
+  "raw_final_score": 62,
+  "band": "poor",
+  "policy_alignment_score": 68,
+  "raw_policy_alignment_score": 68,
+  "tracking_privacy_score": 58,
+  "confidence": 0.85,
+  "legal_coverage_score": 0.95,
+  "audit_coverage_score": 0.92,
+  "overall_alignment": "partially_aligned",
+  "summary": "Policies claim profiling requires explicit consent, but advertising and analytics trackers were observed before consent and persisted after reject.",
+  "components": [
+    { "id": "policy_alignment", "label": "Policy vs behavior", "score": 68, "weight": 0.55, "weighted_score": 37.4 },
+    { "id": "tracking_privacy", "label": "Tracking privacy", "score": 58, "weight": 0.45, "weighted_score": 26.1 }
+  ],
+  "findings": [
+    {
+      "id": "align_profiling_mismatch",
+      "topic": "profiling",
+      "status": "mismatch",
+      "severity": "high",
+      "confidence": 0.9,
+      "penalty": 18,
+      "policy_claim": "Profiling requires explicit consent.",
+      "observed_behavior": "Fingerprint APIs and session replay detected before consent.",
+      "rationale": "Observed pre-consent profiling signals contradict the explicit-consent claim.",
+      "legal_finding_ids": ["protective_profile_consent"],
+      "audit_signal_keys": ["fingerprint_events", "session_replay", "tracker_classifications"]
+    },
+    {
+      "id": "align_tracking_mismatch",
+      "topic": "tracking_and_off_platform",
+      "status": "mismatch",
+      "severity": "high",
+      "confidence": 0.87,
+      "penalty": 14,
+      "policy_claim": "Non-essential tracking should wait for consent.",
+      "observed_behavior": "Advertising tracker loaded in pre-consent phase.",
+      "rationale": "Pre-consent ad network activity suggests tracking before meaningful consent.",
+      "legal_finding_ids": ["pre_consent_tracking_claim"],
+      "audit_signal_keys": ["tracker_classifications", "phase_diffs"]
+    },
+    {
+      "id": "align_sharing_potential",
+      "topic": "third_party_sharing",
+      "status": "potential_mismatch",
+      "severity": "medium",
+      "confidence": 0.72,
+      "penalty": 8,
+      "policy_claim": "Data may be shared with service partners.",
+      "observed_behavior": "Multiple third-party tracker domains contacted pre-consent.",
+      "rationale": "Breadth of third-party contacts may exceed what users infer from partner language.",
+      "legal_finding_ids": ["third_party_broad_sharing"],
+      "audit_signal_keys": ["tracker_classifications", "network_requests"]
+    }
+  ],
+  "score_modifiers": [],
+  "llm_meta": {
+    "used_model": "demo",
+    "api_outcome": "ok"
+  }
+}

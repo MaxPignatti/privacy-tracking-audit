@@ -1,0 +1,117 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://www.linkedin.com",
+  "final_url": "https://www.linkedin.com/",
+  "generated_at": "2026-05-30T13:50:20Z",
+  "final_score": 64,
+  "raw_final_score": 64,
+  "band": "fair",
+  "policy_alignment_score": 72,
+  "raw_policy_alignment_score": 72,
+  "tracking_privacy_score": 49,
+  "confidence": 0.85,
+  "legal_coverage_score": 0.85,
+  "audit_coverage_score": 1.0,
+  "overall_alignment": "partially_aligned",
+  "summary": "While LinkedIn discloses its data sharing and tracking practices, the audit reveals that new tracking mechanisms and cookies are added even after a user has successfully rejected consent, contradicting the platform's claims of user control.",
+  "components": [
+    {
+      "id": "policy_alignment",
+      "label": "Policy vs observed behavior alignment",
+      "score": 72,
+      "weight": 0.65,
+      "weighted_score": 46.8
+    },
+    {
+      "id": "tracking_privacy",
+      "label": "Technical tracking privacy score",
+      "score": 49,
+      "weight": 0.35,
+      "weighted_score": 17.15
+    }
+  ],
+  "findings": [
+    {
+      "id": "policy_alignment_1_consent_and_rights",
+      "topic": "consent_and_rights",
+      "status": "mismatch",
+      "severity": "high",
+      "confidence": 0.95,
+      "penalty": 18.0,
+      "policy_claim": "You can change your preferences and withdraw your consent at any time.",
+      "observed_behavior": "New trackers (merchantpool1.linkedin.com) and cookies (dfpfpt, fptctx2) were added after a successful 'reject' interaction.",
+      "rationale": "The site continues to add tracking mechanisms despite a user explicitly rejecting consent, directly contradicting the promise of control and withdrawal of consent.",
+      "legal_finding_ids": [
+        "g_consent_withdrawal"
+      ],
+      "audit_signal_keys": [
+        "phases",
+        "phase_diffs"
+      ]
+    },
+    {
+      "id": "policy_alignment_2_tracking_and_off_platform",
+      "topic": "tracking_and_off_platform",
+      "status": "insufficient_policy",
+      "severity": "medium",
+      "confidence": 0.85,
+      "penalty": 10.0,
+      "policy_claim": "The policy does not explicitly state that tracking occurs prior to user interaction.",
+      "observed_behavior": "Trackers (platform.linkedin.com, ponf.linkedin.com) are active in the pre_consent phase before any user interaction.",
+      "rationale": "Tracking occurs before the user has had the opportunity to provide or withhold consent, which is not clearly disclosed as a pre-consent practice.",
+      "legal_finding_ids": [
+        "e_off_platform_tracking"
+      ],
+      "audit_signal_keys": [
+        "phase_coverage",
+        "known_trackers"
+      ]
+    },
+    {
+      "id": "policy_alignment_3_third_party_sharing",
+      "topic": "third_party_sharing",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 0.9,
+      "penalty": 0.0,
+      "policy_claim": "We will share your personal data with our Affiliates to provide and develop our Services... including Microsoft.",
+      "observed_behavior": "Network requests to edge-auth.microsoft.com were observed.",
+      "rationale": "Observed behavior is consistent with the stated policy regarding affiliate data sharing.",
+      "legal_finding_ids": [
+        "e_cross_platform_sharing"
+      ],
+      "audit_signal_keys": [
+        "network_requests"
+      ]
+    }
+  ],
+  "score_modifiers": [
+    {
+      "id": "legal_scan_not_ok",
+      "label": "Legal scan status reduces confidence in policy alignment.",
+      "cap_final_score": 89,
+      "cap_confidence": 0.85
+    }
+  ],
+  "llm_meta": {
+    "prompt_input_schema": "policy_compliance_input.v1",
+    "prompt_version": "policy-compliance-v1",
+    "stage": "policy_compliance",
+    "generation_mode": "structured",
+    "used_model": "gemini-3.1-flash-lite",
+    "primary_model": "gemini-3.1-flash-lite",
+    "model_chain": [
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "api_outcome": "ok",
+    "retry_attempts": 0,
+    "fallback_chain_index": 0
+  }
+}

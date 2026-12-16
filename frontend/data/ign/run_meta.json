@@ -1,0 +1,13 @@
+{
+  "site_url": "https://www.ign.com",
+  "label": "ign",
+  "generated_at": "2026-06-03T08:27:46Z",
+  "legal_scan_mode": "deep",
+  "outputs": {
+    "legal_full": "data/ign/legal_full.json",
+    "legal_compact": "data/ign/legal_compact.json",
+    "tracking_audit": "data/ign/tracking_audit.json",
+    "tracking_score": "data/ign/tracking_score.json",
+    "policy_compliance_score": "data/ign/policy_compliance_score.json"
+  }
+}

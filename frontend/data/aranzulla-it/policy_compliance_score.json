@@ -1,0 +1,166 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://www.aranzulla.it",
+  "final_url": "https://www.aranzulla.it/",
+  "generated_at": "2026-06-03T08:38:19Z",
+  "final_score": 21,
+  "raw_final_score": 37,
+  "band": "critical",
+  "policy_alignment_score": 59,
+  "raw_policy_alignment_score": 67,
+  "tracking_privacy_score": 64,
+  "confidence": 0.85,
+  "legal_coverage_score": 0.85,
+  "audit_coverage_score": 1.0,
+  "overall_alignment": "partially_aligned",
+  "summary": "While the site provides a comprehensive privacy policy disclosing tracking and profiling, the audit reveals unauthorized tracking occurring before consent is obtained and potential failure to effectively cease tracking upon rejection.",
+  "components": [
+    {
+      "id": "transparency",
+      "label": "Transparency and disclosure",
+      "score": 49,
+      "weight": 0.4,
+      "weighted_score": 19.6
+    },
+    {
+      "id": "consent_compliance",
+      "label": "Lawfulness and consent compliance",
+      "score": 55,
+      "weight": 0.2,
+      "weighted_score": 11.0
+    },
+    {
+      "id": "data_minimization",
+      "label": "Data minimization",
+      "score": 10,
+      "weight": 0.15,
+      "weighted_score": 1.5
+    },
+    {
+      "id": "profiling_risk",
+      "label": "Profiling and automated decision risk",
+      "score": 0,
+      "weight": 0.1,
+      "weighted_score": 0.0
+    },
+    {
+      "id": "third_party_sharing",
+      "label": "Third-party sharing and transfers",
+      "score": 10,
+      "weight": 0.1,
+      "weighted_score": 1.0
+    },
+    {
+      "id": "user_rights",
+      "label": "User rights coverage",
+      "score": 70,
+      "weight": 0.05,
+      "weighted_score": 3.5
+    }
+  ],
+  "findings": [
+    {
+      "id": "policy_alignment_1_lawfulness_consent",
+      "topic": "lawfulness_consent",
+      "status": "mismatch",
+      "severity": "high",
+      "confidence": 1.0,
+      "penalty": 18.0,
+      "policy_claim": "Block cookies until users give permission, record every choice, and sync with Google Consent Mode.",
+      "observed_behavior": "Known trackers (pagead2.googlesyndication.com, region1.google-analytics.com, securepubads.g.doubleclick.net, www.googletagmanager.com) loaded in the pre-consent phase.",
+      "rationale": "The policy claims to block cookies until permission is given, but the audit observed multiple known trackers loading before any consent interaction occurred.",
+      "legal_finding_ids": [
+        "g_consent_withdrawal"
+      ],
+      "audit_signal_keys": [
+        "consent.phases",
+        "known_trackers.pre_consent_domains"
+      ]
+    },
+    {
+      "id": "policy_alignment_2_lawfulness_consent",
+      "topic": "lawfulness_consent",
+      "status": "potential_mismatch",
+      "severity": "medium",
+      "confidence": 0.85,
+      "penalty": 10.0,
+      "policy_claim": "Qualora l’utilizzo dei Tracker sia basato sul consenso, l’Utente può fornire o revocare tale consenso impostando o aggiornando le proprie preferenze.",
+      "observed_behavior": "Trackers remained active in the post-reject phase.",
+      "rationale": "Despite the policy offering a mechanism to revoke consent, trackers were still observed in the post-reject phase, suggesting the CMP may not be effectively blocking all third-party scripts upon rejection.",
+      "legal_finding_ids": [
+        "g_consent_withdrawal"
+      ],
+      "audit_signal_keys": [
+        "consent.phases",
+        "network.domains_by_phase.post_reject"
+      ]
+    },
+    {
+      "id": "policy_alignment_3_profiling",
+      "topic": "profiling",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 1.0,
+      "penalty": 0.0,
+      "policy_claim": "Questo Sito Web utilizza Strumenti di Tracciamento per fornire annunci personalizzati o contenuti di marketing.",
+      "observed_behavior": "Use of advertising trackers and fingerprinting APIs observed.",
+      "rationale": "The observed profiling behavior is explicitly disclosed in the privacy and cookie policies.",
+      "legal_finding_ids": [
+        "e_behavioral_profiling"
+      ],
+      "audit_signal_keys": [
+        "fingerprinting.apis",
+        "known_trackers.domains_by_category"
+      ]
+    },
+    {
+      "id": "policy_alignment_4_data_minimization",
+      "topic": "data_minimization",
+      "status": "insufficient_policy",
+      "severity": "medium",
+      "confidence": 0.9,
+      "penalty": 5.0,
+      "policy_claim": "No specific claim regarding the minimization of PII in query parameters.",
+      "observed_behavior": "PII pattern found in network data (user_identifier/query_param/ep.ga_temp_client_id).",
+      "rationale": "The site transmits potential PII in query parameters, which is not addressed in the policy's data minimization or collection disclosures.",
+      "audit_signal_keys": [
+        "pii_findings"
+      ]
+    }
+  ],
+  "score_modifiers": [
+    {
+      "id": "severity_calibration_v2",
+      "label": "Observed policy issues weigh more heavily than a linear score drop.",
+      "amplify_policy_alignment_gap": 1.25,
+      "amplify_final_score_gap": 1.25
+    },
+    {
+      "id": "legal_scan_not_ok",
+      "label": "Legal scan status reduces confidence in policy alignment.",
+      "cap_final_score": 89,
+      "cap_confidence": 0.85
+    }
+  ],
+  "llm_meta": {
+    "prompt_input_schema": "policy_compliance_input.v1",
+    "prompt_version": "policy-compliance-v1",
+    "stage": "policy_compliance",
+    "generation_mode": "structured",
+    "used_model": "gemini-3.1-flash-lite",
+    "primary_model": "gemini-3.1-flash-lite",
+    "model_chain": [
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "api_outcome": "ok",
+    "retry_attempts": 0,
+    "fallback_chain_index": 0
+  }
+}

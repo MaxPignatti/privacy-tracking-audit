@@ -1,0 +1,13 @@
+{
+  "site_url": "https://example.com",
+  "label": "demo",
+  "generated_at": "2026-05-30T12:00:00Z",
+  "legal_scan_mode": "deep",
+  "outputs": {
+    "legal_full": "data/demo/legal_full.json",
+    "legal_compact": "data/demo/legal_compact.json",
+    "tracking_audit": "data/demo/tracking_audit.json",
+    "tracking_score": "data/demo/tracking_score.json",
+    "policy_compliance_score": "data/demo/policy_compliance_score.json"
+  }
+}

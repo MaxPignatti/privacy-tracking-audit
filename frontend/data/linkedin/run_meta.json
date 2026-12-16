@@ -1,0 +1,13 @@
+{
+  "site_url": "https://www.linkedin.com",
+  "label": "linkedin",
+  "generated_at": "2026-05-30T13:50:20Z",
+  "legal_scan_mode": "deep",
+  "outputs": {
+    "legal_full": "data/linkedin/legal_full.json",
+    "legal_compact": "data/linkedin/legal_compact.json",
+    "tracking_audit": "data/linkedin/tracking_audit.json",
+    "tracking_score": "data/linkedin/tracking_score.json",
+    "policy_compliance_score": "data/linkedin/policy_compliance_score.json"
+  }
+}

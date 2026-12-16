@@ -1,0 +1,47 @@
+{
+  "schema_version": "tracking_score.v2",
+  "source_schema_version": "tracking_audit.v4",
+  "target_url": "https://example.com",
+  "final_url": "https://www.example.com/",
+  "generated_at": "2026-05-30T12:02:00Z",
+  "privacy_score": 58,
+  "band": "poor",
+  "confidence": 0.91,
+  "components": [
+    { "id": "consent_phase_behavior", "label": "Consent phase behavior", "max_penalty": 25, "penalty": 14 },
+    { "id": "pre_consent_trackers", "label": "Pre-consent trackers", "max_penalty": 20, "penalty": 12 },
+    { "id": "fingerprinting", "label": "Fingerprinting signals", "max_penalty": 15, "penalty": 8 },
+    { "id": "session_replay", "label": "Session replay", "max_penalty": 10, "penalty": 6 },
+    { "id": "pii_exposure", "label": "PII in requests", "max_penalty": 10, "penalty": 4 }
+  ],
+  "findings": [
+    {
+      "id": "consent_pre_consent_known_trackers",
+      "component": "consent_phase_behavior",
+      "severity": "high",
+      "penalty": 8,
+      "label": "Known trackers loaded before consent"
+    },
+    {
+      "id": "reject_phase_tracker_persistence",
+      "component": "consent_phase_behavior",
+      "severity": "high",
+      "penalty": 6,
+      "label": "Trackers still active after reject"
+    },
+    {
+      "id": "fingerprint_pre_consent",
+      "component": "fingerprinting",
+      "severity": "medium",
+      "penalty": 8,
+      "label": "Fingerprint APIs invoked pre-consent"
+    },
+    {
+      "id": "session_replay_pre_consent",
+      "component": "session_replay",
+      "severity": "medium",
+      "penalty": 6,
+      "label": "Session replay detected pre-consent"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "legal.compact.v1",
+  "site": "https://example.com",
+  "input_url": "https://example.com",
+  "status": "ok",
+  "scan_completeness": "complete",
+  "scan_mode": "deep",
+  "scan_started_at": "2026-05-30T11:58:00Z",
+  "scan_finished_at": "2026-05-30T11:59:30Z",
+  "total_findings": 4,
+  "accepted_documents": [
+    {
+      "url": "https://example.com/privacy",
+      "document_type": "privacy_policy",
+      "language": "en",
+      "title": "Privacy Policy",
+      "word_count": 2840,
+      "quality": "high"
+    },
+    {
+      "url": "https://example.com/cookies",
+      "document_type": "cookie_policy",
+      "language": "en",
+      "title": "Cookie Policy",
+      "word_count": 920,
+      "quality": "medium"
+    },
+    {
+      "url": "https://example.com/terms",
+      "document_type": "terms_of_service",
+      "language": "en",
+      "title": "Terms of Service",
+      "word_count": 4100,
+      "quality": "high"
+    }
+  ],
+  "coverage_summary": {
+    "document_types_found": ["privacy policy", "cookie policy", "terms of service"],
+    "document_types_missing_or_blocked": [],
+    "risks_unassessed_due_to_coverage": [],
+    "coverage_warnings": []
+  },
+  "fairness_verdict": {
+    "fairness_verdict_available": true,
+    "scan_incomplete_for_fairness": false,
+    "fairness_verdict_reason": null
+  },
+  "fairness_summary": {
+    "concern_count": 2,
+    "protective_count": 1
+  },
+  "data_use_claims": {
+    "profiling": {
+      "mentioned": true,
+      "has_concerning_clauses": false,
+      "has_protective_clauses": true,
+      "strongest_severity": "info",
+      "finding_ids": ["protective_profile_consent"],
+      "audit_signal_keys": ["fingerprint_events", "tracker_classifications", "phase_diffs"],
+      "requires_explicit_consent_claim": true
+    },
+    "third_party_sharing": {
+      "mentioned": true,
+      "has_concerning_clauses": true,
+      "has_protective_clauses": false,
+      "strongest_severity": "medium",
+      "finding_ids": ["third_party_broad_sharing"],
+      "audit_signal_keys": ["tracker_classifications", "network_requests"]
+    },
+    "tracking_and_off_platform": {
+      "mentioned": true,
+      "has_concerning_clauses": true,
+      "has_protective_clauses": false,
+      "strongest_severity": "high",
+      "finding_ids": ["pre_consent_tracking_claim"],
+      "audit_signal_keys": ["background_tracking", "tracker_classifications", "phase_diffs"]
+    }
+  },
+  "findings_protective": [
+    {
+      "id": "protective_profile_consent",
+      "category_id": "cat_behavioral_profiling",
+      "severity": "info",
+      "confidence": 0.88,
+      "fairness": "protective_profiling_consent",
+      "detector": "regex",
+      "label": "Profiling requires explicit consent",
+      "rationale": "Policy states profiling is only performed with explicit consent.",
+      "user_relevance": "This passage was flagged under profiling. Users should know when profiling requires opt-in.",
+      "url": "https://example.com/privacy",
+      "section": "Profiling",
+      "text": "We use profiling only with your explicit consent."
+    }
+  ],
+  "findings_concerning": [
+    {
+      "id": "third_party_broad_sharing",
+      "category_id": "cat_third_party_sharing",
+      "severity": "medium",
+      "confidence": 0.79,
+      "fairness": "concerning_broad_sharing",
+      "detector": "llm",
+      "label": "Broad third-party sharing language",
+      "rationale": "Policy allows sharing with a wide set of partners without granular control.",
+      "user_relevance": "Third-party sharing scope affects how data may leave the service.",
+      "url": "https://example.com/privacy",
+      "section": "Sharing",
+      "text": "We may share data with partners who help us deliver and improve our services."
+    },
+    {
+      "id": "pre_consent_tracking_claim",
+      "category_id": "cat_tracking_disclosure",
+      "severity": "high",
+      "confidence": 0.81,
+      "fairness": "concerning_tracking_before_consent",
+      "detector": "verified",
+      "label": "Tracking before consent not clearly ruled out",
+      "rationale": "Cookie policy does not clearly state that non-essential trackers wait for consent.",
+      "user_relevance": "Users expect non-essential cookies and trackers to load only after accepting.",
+      "url": "https://example.com/cookies",
+      "section": "Essential cookies",
+      "text": "Some analytics help us understand how the site is used."
+    }
+  ]
+}

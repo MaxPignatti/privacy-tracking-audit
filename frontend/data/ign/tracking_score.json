@@ -1,0 +1,106 @@
+{
+  "schema_version": "tracking_score.v2",
+  "source_schema_version": "tracking_audit.v4",
+  "target_url": "https://www.ign.com",
+  "final_url": "https://it.ign.com/",
+  "generated_at": "2026-06-03T08:27:29Z",
+  "privacy_score": 68,
+  "band": "fair",
+  "confidence": 1.0,
+  "components": [
+    {
+      "id": "consent_phase_behavior",
+      "label": "Consent & phase behavior",
+      "max_penalty": 25.0,
+      "penalty": 8.0
+    },
+    {
+      "id": "tracker_exposure",
+      "label": "Third-party/tracker exposure",
+      "max_penalty": 20.0,
+      "penalty": 14.5
+    },
+    {
+      "id": "identifiability",
+      "label": "Identifiability & data leakage",
+      "max_penalty": 20.0,
+      "penalty": 1.5
+    },
+    {
+      "id": "storage_cookies",
+      "label": "Storage/cookie practices",
+      "max_penalty": 15.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "security_safeguards",
+      "label": "Security/privacy safeguards",
+      "max_penalty": 10.0,
+      "penalty": 1.5
+    },
+    {
+      "id": "background_scripts",
+      "label": "Background/script behavior",
+      "max_penalty": 10.0,
+      "penalty": 7.0
+    }
+  ],
+  "findings": [
+    {
+      "id": "consent_pre_consent_known_trackers",
+      "component": "consent_phase_behavior",
+      "severity": "high",
+      "penalty": 8.0,
+      "label": "Known trackers loaded before consent"
+    },
+    {
+      "id": "trackers_known_domains",
+      "component": "tracker_exposure",
+      "severity": "high",
+      "penalty": 10.0,
+      "label": "Known tracker domains observed"
+    },
+    {
+      "id": "trackers_sensitive_categories",
+      "component": "tracker_exposure",
+      "severity": "medium",
+      "penalty": 4.5,
+      "label": "Sensitive tracker categories observed"
+    },
+    {
+      "id": "identifiability_pii_patterns",
+      "component": "identifiability",
+      "severity": "medium",
+      "penalty": 1.0,
+      "label": "Potential personal-data patterns in network data"
+    },
+    {
+      "id": "identifiability_fingerprinting_apis",
+      "component": "identifiability",
+      "severity": "medium",
+      "penalty": 0.5,
+      "label": "Fingerprinting-related browser APIs used"
+    },
+    {
+      "id": "security_missing_headers",
+      "component": "security_safeguards",
+      "severity": "low",
+      "penalty": 1.5,
+      "label": "Privacy/security headers missing"
+    },
+    {
+      "id": "background_tracking_mechanisms",
+      "component": "background_scripts",
+      "severity": "medium",
+      "penalty": 4.0,
+      "label": "Background tracking mechanisms observed"
+    },
+    {
+      "id": "background_script_risk_patterns",
+      "component": "background_scripts",
+      "severity": "medium",
+      "penalty": 3.0,
+      "label": "Risky script patterns observed"
+    }
+  ]
+}

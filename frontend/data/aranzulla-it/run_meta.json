@@ -1,0 +1,13 @@
+{
+  "site_url": "https://www.aranzulla.it",
+  "label": "aranzulla-it",
+  "generated_at": "2026-06-03T08:38:19Z",
+  "legal_scan_mode": "deep",
+  "outputs": {
+    "legal_full": "data/aranzulla-it/legal_full.json",
+    "legal_compact": "data/aranzulla-it/legal_compact.json",
+    "tracking_audit": "data/aranzulla-it/tracking_audit.json",
+    "tracking_score": "data/aranzulla-it/tracking_score.json",
+    "policy_compliance_score": "data/aranzulla-it/policy_compliance_score.json"
+  }
+}

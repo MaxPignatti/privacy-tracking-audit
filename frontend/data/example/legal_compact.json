@@ -1,0 +1,68 @@
+{
+  "schema": "legal.compact.v1",
+  "site": "https://www.example.com",
+  "input_url": "https://www.example.com",
+  "normalized_origin": "https://www.example.com",
+  "status": "incomplete",
+  "scan_completeness": "incomplete",
+  "scan_mode": "deep",
+  "llm_model": "gemini-3.1-flash-lite",
+  "llm_pipeline": {
+    "skipped": true,
+    "reason": "no accepted documents to analyze"
+  },
+  "scan_started_at": "2026-06-03T08:29:09.539623+00:00",
+  "scan_finished_at": "2026-06-03T08:29:12.453932+00:00",
+  "total_findings": 0,
+  "low_confidence_threshold": 0.7,
+  "accepted_documents": [],
+  "coverage_summary": {
+    "document_types_found": [],
+    "document_types_missing_or_blocked": [
+      "terms of service",
+      "privacy policy",
+      "cookie policy"
+    ],
+    "risks_unassessed_due_to_coverage": [
+      "Contractual fairness clauses that normally appear only in Terms of Service (unilateral changes, liability caps, termination, governing law vs consumer rules) were not fully assessed.",
+      "GDPR transparency and data-subject rights signals that rely on a dedicated privacy notice may be incomplete."
+    ],
+    "coverage_warnings": [
+      "No terms-of-service document was identified in the accepted set."
+    ]
+  },
+  "fairness_verdict": {
+    "fairness_verdict_available": false,
+    "scan_incomplete_for_fairness": true,
+    "fairness_verdict_reason": "Terms of Service were not found \u2014 scan is incomplete for contractual fairness."
+  },
+  "fairness_summary": {
+    "counts": {
+      "positive_disclosure": 0,
+      "user_protective_clause": 0,
+      "protective_profiling_consent": 0,
+      "fair_exception_detected": 0,
+      "potentially_unfair_high": 0,
+      "potentially_unfair": 0,
+      "worth_review": 0
+    },
+    "by_severity": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "concern_count": 0,
+    "protective_count": 0,
+    "positive_count": 0,
+    "user_protective_clause_count": 0,
+    "protective_profiling_consent_count": 0,
+    "softened_count": 0,
+    "min_concern_confidence_applied": 0.7,
+    "top_concerns": [],
+    "top_protective": []
+  },
+  "findings_concerning": [],
+  "findings_protective": [],
+  "data_use_claims": {}
+}

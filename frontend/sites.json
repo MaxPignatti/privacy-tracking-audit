@@ -1,0 +1,24 @@
+{
+  "sites": [
+    {
+      "label": "linkedin",
+      "title": "www.linkedin.com"
+    },
+    {
+      "label": "aranzulla-it",
+      "title": "www.aranzulla.it"
+    },
+    {
+      "label": "example",
+      "title": "www.example.com"
+    },
+    {
+      "label": "google",
+      "title": "www.google.com"
+    },
+    {
+      "label": "ign",
+      "title": "www.ign.com"
+    }
+  ]
+}

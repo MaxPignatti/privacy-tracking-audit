@@ -1,0 +1,13 @@
+{
+  "site_url": "https://www.google.com",
+  "label": "google",
+  "generated_at": "2026-06-03T08:45:57Z",
+  "legal_scan_mode": "deep",
+  "outputs": {
+    "legal_full": "data/google/legal_full.json",
+    "legal_compact": "data/google/legal_compact.json",
+    "tracking_audit": "data/google/tracking_audit.json",
+    "tracking_score": "data/google/tracking_score.json",
+    "policy_compliance_score": "data/google/policy_compliance_score.json"
+  }
+}

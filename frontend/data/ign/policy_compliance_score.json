@@ -1,0 +1,161 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://www.ign.com",
+  "final_url": "https://it.ign.com/",
+  "generated_at": "2026-06-03T08:27:46Z",
+  "final_score": 10,
+  "raw_final_score": 28,
+  "band": "critical",
+  "policy_alignment_score": 51,
+  "raw_policy_alignment_score": 61,
+  "tracking_privacy_score": 68,
+  "confidence": 0.85,
+  "legal_coverage_score": 0.5,
+  "audit_coverage_score": 1.0,
+  "overall_alignment": "misaligned",
+  "summary": "The site fails to respect user consent, as tracking occurs both before consent is obtained and after consent is rejected, violating GDPR requirements for prior, informed consent.",
+  "components": [
+    {
+      "id": "transparency",
+      "label": "Transparency and disclosure",
+      "score": 31,
+      "weight": 0.4,
+      "weighted_score": 12.4
+    },
+    {
+      "id": "consent_compliance",
+      "label": "Lawfulness and consent compliance",
+      "score": 42,
+      "weight": 0.2,
+      "weighted_score": 8.4
+    },
+    {
+      "id": "data_minimization",
+      "label": "Data minimization",
+      "score": 0,
+      "weight": 0.15,
+      "weighted_score": 0.0
+    },
+    {
+      "id": "profiling_risk",
+      "label": "Profiling and automated decision risk",
+      "score": 0,
+      "weight": 0.1,
+      "weighted_score": 0.0
+    },
+    {
+      "id": "third_party_sharing",
+      "label": "Third-party sharing and transfers",
+      "score": 40,
+      "weight": 0.1,
+      "weighted_score": 4.0
+    },
+    {
+      "id": "user_rights",
+      "label": "User rights coverage",
+      "score": 70,
+      "weight": 0.05,
+      "weighted_score": 3.5
+    }
+  ],
+  "findings": [
+    {
+      "id": "policy_alignment_1_lawfulness_of_processing",
+      "topic": "lawfulness_of_processing",
+      "status": "potential_mismatch",
+      "severity": "high",
+      "confidence": 1.0,
+      "penalty": 12.0,
+      "policy_claim": "Right to Withdraw Consent: Where you are requested to consent to the processing of your personal information, you have the right to withdraw your consent at any time.",
+      "observed_behavior": "8 known trackers loaded pre-consent and 8 known trackers loaded post-reject.",
+      "rationale": "The site fails to prevent tracking before consent and after rejection, rendering the consent mechanism ineffective and violating the requirement for prior, informed consent.",
+      "legal_finding_ids": [
+        "g_consent_withdrawal"
+      ],
+      "audit_signal_keys": [
+        "pre_consent_domains",
+        "post_reject_added_domains",
+        "known_trackers"
+      ]
+    },
+    {
+      "id": "policy_alignment_2_third_party_data_sharing",
+      "topic": "third_party_data_sharing",
+      "status": "mismatch",
+      "severity": "high",
+      "confidence": 0.95,
+      "penalty": 15.0,
+      "policy_claim": "We share your information with other businesses owned by Ziff Davis, Inc. for the purposes of targeted advertising.",
+      "observed_behavior": "Third-party trackers (e.g., Google, ScorecardResearch) are active without valid consent.",
+      "rationale": "Data is shared with third parties for advertising purposes without a valid legal basis (consent) due to the failure of the consent mechanism to block these requests.",
+      "legal_finding_ids": [
+        "e_data_from_third_parties",
+        "e_cross_platform_sharing"
+      ],
+      "audit_signal_keys": [
+        "third_party_domains_by_phase"
+      ]
+    },
+    {
+      "id": "policy_alignment_3_profiling_detection",
+      "topic": "profiling_detection",
+      "status": "potential_mismatch",
+      "severity": "high",
+      "confidence": 0.95,
+      "penalty": 12.0,
+      "policy_claim": "IGN and third parties may collect data about your behavior while using our services in order to provide you with more relevant interest-based advertising.",
+      "observed_behavior": "Behavioral tracking scripts are active pre-consent and post-reject.",
+      "rationale": "Profiling for advertising occurs without valid consent, contradicting the implied choice mechanism.",
+      "legal_finding_ids": [
+        "e_behavioral_profiling",
+        "e_data_use_for_ads"
+      ],
+      "audit_signal_keys": [
+        "known_trackers",
+        "fingerprinting"
+      ]
+    }
+  ],
+  "score_modifiers": [
+    {
+      "id": "severity_calibration_v2",
+      "label": "Observed policy issues weigh more heavily than a linear score drop.",
+      "amplify_policy_alignment_gap": 1.25,
+      "amplify_final_score_gap": 1.25
+    },
+    {
+      "id": "legal_coverage_missing_cookie_policy",
+      "label": "Cookie policy coverage is missing while tracking or storage signals were observed.",
+      "cap_policy_alignment_score": 85,
+      "cap_final_score": 89,
+      "cap_confidence": 0.85
+    },
+    {
+      "id": "legal_scan_not_ok",
+      "label": "Legal scan status reduces confidence in policy alignment.",
+      "cap_final_score": 89,
+      "cap_confidence": 0.85
+    }
+  ],
+  "llm_meta": {
+    "prompt_input_schema": "policy_compliance_input.v1",
+    "prompt_version": "policy-compliance-v1",
+    "stage": "policy_compliance",
+    "generation_mode": "structured",
+    "used_model": "gemini-3.1-flash-lite",
+    "primary_model": "gemini-3.1-flash-lite",
+    "model_chain": [
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "api_outcome": "ok",
+    "retry_attempts": 0,
+    "fallback_chain_index": 0
+  }
+}

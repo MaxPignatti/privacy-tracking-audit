@@ -1,0 +1,313 @@
+"""Initial GDPR-style transparency signals."""
+
+from __future__ import annotations
+
+import re
+
+from legal.rules.engine import Rule
+from legal.schema import Severity
+
+FLAGS = re.IGNORECASE
+
+
+def _r(pattern: str) -> re.Pattern[str]:
+    return re.compile(pattern, FLAGS)
+
+
+GDPR_SIGNAL_RULES: tuple[Rule, ...] = (
+    Rule(
+        id="g_vague_wording",
+        category_id="cat_vague_wording",
+        category="vague_wording",
+        severity=Severity.LOW,
+        base_confidence=0.7,
+        label="Vague wording",
+        rationale="Broad generic language may reduce transparency.",
+        positive_patterns=(
+            _r(r"including but not limited to"),
+            _r(r"for any purpose"),
+            _r(r"business purposes"),
+            _r(r"for any business purpose"),
+            _r(r"without limitation"),
+            _r(r"may use your (?:data|information) for any"),
+            _r(r"a titolo esemplificativo e non esaustivo"),
+            _r(r"non esaustiv[oa]"),
+            _r(r"qualsiasi finalit[àa]\s+(?:del\s+)?trattamento"),
+            _r(r"per qualsiasi finalit[àa]"),
+            _r(r"per finalit[àa]\s+ulteriori"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(
+            _r(r"a titolo esemplificativo.{0,80}\b(?:al|alla|allo)\s+(?:il\s+)?(?:[Cc]onsiglio|[Aa]ssemblea)\b"),
+            _r(r"\bSTATUTO\b"),
+            _r(r"\bstatuto\b.{0,120}\b(?:associazione|dilettantistica)\b"),
+        ),
+    ),
+    Rule(
+        id="g_broad_sharing",
+        category_id="cat_broad_third_party_sharing",
+        category="broad_third_party_sharing",
+        severity=Severity.MEDIUM,
+        base_confidence=0.74,
+        label="Broad third-party sharing",
+        rationale="Sharing language is broad and unspecified.",
+        positive_patterns=(
+            _r(r"share (?:your\s+)?(?:personal\s+)?(?:data|information)\s+with\s+third"),
+            _r(r"sell (?:your\s+)?(?:personal\s+)?(?:data|information)"),
+            _r(r"disclose (?:your\s+)?(?:personal\s+)?(?:data|information)\s+to\s+third"),
+            _r(r"transfer (?:your\s+)?(?:personal\s+)?(?:data|information)\s+to\s+third"),
+            _r(r"share with affiliates"),
+            _r(r"share with .* partners"),
+            _r(r"trusted third parties"),
+            _r(r"condivid(?:ere|iamo|ono)\s+(?:i\s+|le\s+)?(?:dati|informazioni)[^.]{0,160}terze parti"),
+            _r(r"condivid(?:ere|iamo|ono)\s+con\s+(?:terze parti|affiliate)"),
+            _r(r"vend(?:ere|iamo|ono)\s+(?:i\s+|le\s+)?(?:dati|informazioni)[^.]{0,120}terze parti"),
+            _r(r"ced(?:ere|iamo|ono)\s+(?:i\s+|le\s+)?(?:dati|informazioni)[^.]{0,120}terze parti"),
+            _r(r"condivid(?:ere|iamo) con affiliate"),
+        ),
+        negative_patterns=(_r(r"do not share"), _r(r"do not sell"), _r(r"non condivid")),
+        exception_patterns=(
+            _r(r"only with consent"),
+            _r(r"strictly necessary"),
+            _r(r"solo con il consenso"),
+            _r(r"server di terze parti"),
+            _r(r"inseriti da terze parti"),
+            _r(r"cookie.{0,120}terze parti"),
+            _r(r"terze parti.{0,120}cookie"),
+            _r(r"codice derivato da terze parti"),
+            _r(r"contenuto.{0,80}incorporat"),
+        ),
+    ),
+    Rule(
+        id="g_ambiguous_retention",
+        category_id="cat_ambiguous_retention",
+        category="ambiguous_retention",
+        severity=Severity.LOW,
+        base_confidence=0.71,
+        label="Ambiguous retention",
+        rationale="Retention period is not specific.",
+        positive_patterns=(
+            _r(r"as long as necessary"),
+            _r(r"for as long as needed"),
+            _r(r"per il tempo necessario"),
+            _r(r"fino a quando necessario"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(_r(r"\b\d+\s+(day|month|year)s?\b"),),
+    ),
+    Rule(
+        id="g_legal_basis_legitimate_interest",
+        category_id="cat_legal_basis_legitimate_interest",
+        category="legal_basis_legitimate_interest",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Legitimate interests basis",
+        rationale="Processing is described as based on legitimate interests.",
+        positive_patterns=(
+            _r(r"legitimate interests?"),
+            _r(r"based on (?:our )?legitimate interest"),
+            _r(r"legittim[oi] interess"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_automated_decisions",
+        category_id="cat_automated_decisions",
+        category="automated_decisions",
+        severity=Severity.MEDIUM,
+        base_confidence=0.74,
+        label="Automated decision-making (Art. 22-style)",
+        rationale=(
+            "Refers to decisions taken solely by automated means that produce legal or similarly "
+            "significant effects, or to a right not to be subject to such processing — not mere "
+            "marketing profiling or ad targeting (see behavioral_profiling / data_use_for_ads)."
+        ),
+        positive_patterns=(
+            _r(r"\bsolely\s+automated\b"),
+            _r(r"\bautomated\s+decision(?:-making|s)?\b"),
+            _r(r"not\s+subject\s+to\s+(?:a\s+)?solely\s+automated"),
+            _r(r"right\s+not\s+to\s+be\s+subject\s+to\s+(?:a\s+)?decision\s+based\s+solely"),
+            _r(r"legal\s+or\s+similarly\s+significant\s+effects?"),
+            _r(r"decisione\s+automatizzat[ae]"),
+            _r(r"processo\s+decisionale\s+completamente\s+automatizzat"),
+            _r(r"effetti\s+giuridici\s+o\s+incidenza\s+significativ"),
+            _r(r"non\s+siete\s+soggett[ie]\s+a\s+una\s+decisione\s+basata\s+unicamente"),
+            _r(r"diritto\s+di\s+non\s+essere\s+soggett[io]\s+a\s+una\s+decisione"),
+        ),
+        negative_patterns=(
+            _r(r"senza\s+alcuna\s+finalit[àa]\s+di\s+profilazione"),
+            _r(r"finalit[àa]\s+di\s+profilazione\s+individuale"),
+        ),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_international_transfer",
+        category_id="cat_international_transfer",
+        category="international_transfer",
+        severity=Severity.MEDIUM,
+        base_confidence=0.74,
+        label="International transfers",
+        rationale="Cross-border or third-country transfers are mentioned.",
+        positive_patterns=(
+            _r(r"transfer(?:red|s)? outside"),
+            _r(r"third countr(?:y|ies)"),
+            _r(r"adequate level of protection"),
+            _r(r"outside the (?:European Economic Area|EEA)"),
+            _r(r"outside of the EU"),
+            _r(r"trasferiment[oi] .* fuori"),
+            _r(r"paes[ei] terz"),
+            _r(r"fuori dallo Spazio Economico Europeo"),
+            _r(r"fuori dall'Unione Europea"),
+            _r(r"trasferiti in paesi terzi"),
+        ),
+        negative_patterns=(
+            _r(
+                r"\b(?:non|not|nessun|nessuna|no)\b.{0,120}"
+                r"(?:trasferiment[oi]|transfer|trasferit[ei]|oggetto\s+di\s+trasferiment).{0,140}"
+                r"(?:fuori|outside|al\s+di\s+fuori|beyond).{0,80}"
+                r"(?:ue|eea|eu|unione\s+europea|spazio\s+economico\s+europeo)"
+            ),
+            _r(
+                r"(?:trasferiment[oi]|transfer).{0,100}"
+                r"\b(?:non|not)\b.{0,40}"
+                r"(?:saranno|sono|verranno|will\s+not|shall\s+not|is\s+not)"
+            ),
+            _r(r"will\s+not\s+be\s+transferred?\s+outside\s+(?:the\s+)?(?:eu|eea)"),
+            _r(r"\bnot\s+transferred?\s+outside\s+(?:the\s+)?(?:eu|eea)"),
+        ),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_consent_withdrawal",
+        category_id="cat_consent_withdrawal",
+        category="consent_withdrawal",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Withdraw consent",
+        rationale="Describes how consent can be withdrawn.",
+        positive_patterns=(
+            _r(r"withdraw (?:your )?consent"),
+            _r(r"withdraw\s+(?:this|the)\s+consent"),
+            _r(r"withdraw consent at any time"),
+            _r(r"you may withdraw (?:your )?consent"),
+            _r(r"revoke (?:your )?consent"),
+            _r(r"revoke consent at any time"),
+            _r(r"revocare\s+(?:il|questo|tale|tale\s+suo)?\s*consenso"),
+            _r(r"ritirare\s+(?:il|questo|tale)?\s*consenso"),
+            _r(r"revocare il consenso"),
+            _r(r"ritirare il consenso"),
+            _r(r"puoi revocare il consenso"),
+            _r(r"revoca del consenso"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_right_to_object",
+        category_id="cat_right_to_object",
+        category="right_to_object",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Right to object",
+        rationale="Mentions a right to object to processing.",
+        positive_patterns=(
+            _r(r"right to object"),
+            _r(r"object to (?:the )?processing"),
+            _r(r"object to such processing"),
+            _r(r"diritto di opposizione"),
+            _r(r"diritto di opporti"),
+            _r(r"oppor(?:ti|si) al trattamento"),
+            _r(r"opporsi al trattamento dei dati"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_data_portability",
+        category_id="cat_data_portability",
+        category="data_portability",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Data portability",
+        rationale="Mentions portability or structured export of personal data.",
+        positive_patterns=(
+            _r(r"data portability"),
+            _r(r"portable (?:copy|format)"),
+            _r(r"structured.*machine[\s-]*readable"),
+            _r(r"receive a copy of your personal data"),
+            _r(r"request a copy of your personal information"),
+            _r(r"transfer\s+(?:your\s+)?(?:personal\s+)?data\s+to\s+another\s+controller"),
+            _r(r"portabilita dei dati"),
+            _r(r"formato strutturato"),
+            _r(r"richiedere la copia dei dati"),
+            _r(r"ottenere una copia dei dati personali"),
+            _r(r"esportare i dati in formato"),
+            _r(r"diritto\s+di\s+trasferire\s+(?:i\s+)?(?:tuoi\s+|propri\s+)?dati"),
+            _r(
+                r"trasferir(?:li|e)\s+(?:tutti\s+(?:quanti\s+)?)?(?:ad|a)\s+un\s+altro\s+(?:controllore|titolare)"
+            ),
+            _r(r"trasmettere\s+(?:i\s+)?(?:tuoi\s+)?dati\s+ad\s+un\s+altro\s+titolare"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_right_of_access",
+        category_id="cat_right_of_access",
+        category="right_of_access",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Right of access",
+        rationale="Mentions the right to access personal data.",
+        positive_patterns=(
+            _r(r"right of access"),
+            _r(r"right to access (?:your|the) (?:personal )?data"),
+            _r(r"request access to your data"),
+            _r(r"diritto di accesso"),
+            _r(r"diritto ad accedere ai tuoi dati"),
+            _r(r"accedere ai (?:tuoi|propri) dati personali"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_right_to_rectification",
+        category_id="cat_right_to_rectification",
+        category="right_to_rectification",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Rectification and erasure",
+        rationale="Mentions rectification, correction, erasure, or blocking of personal data.",
+        positive_patterns=(
+            _r(r"right to (?:rectification|rectify)"),
+            _r(r"right to (?:erasure|be forgotten|delete (?:your )?data)"),
+            _r(r"correct (?:or update )?(?:your )?personal data"),
+            _r(r"diritto di rettifica"),
+            _r(r"diritto alla cancellazione"),
+            _r(r"diritto all['\u2019]oblio"),
+            _r(r"(?:correggere|rettificare|cancellare|bloccare)\s+(?:i\s+)?(?:tuoi\s+|propri\s+)?dati"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+    Rule(
+        id="g_right_to_complaint",
+        category_id="cat_right_to_complaint",
+        category="right_to_complaint",
+        severity=Severity.LOW,
+        base_confidence=0.72,
+        label="Complaint to supervisory authority",
+        rationale="Mentions the right to lodge a complaint with a data protection authority.",
+        positive_patterns=(
+            _r(r"lodge a complaint with (?:a |the )?supervisory authority"),
+            _r(r"right to (?:file|lodge) a complaint"),
+            _r(r"complaint to the supervisory authority"),
+            _r(r"presentare un reclamo (?:all['\u2019]|alla )autorit[àa]\s+(?:di vigilanza|garante)"),
+            _r(r"reclamo (?:al|presso il) Garante"),
+            _r(r"autorit[àa] per la protezione dei dati"),
+        ),
+        negative_patterns=(),
+        exception_patterns=(),
+    ),
+)

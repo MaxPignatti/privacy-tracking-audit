@@ -1,0 +1,180 @@
+{
+  "schema_version": "policy_compliance_score.v1",
+  "tracking_audit_schema_version": "tracking_audit.v4",
+  "legal_schema_version": "legal.compact.v1",
+  "tracking_score_schema_version": "tracking_score.v2",
+  "target_url": "https://www.google.com",
+  "final_url": "https://www.google.com/",
+  "generated_at": "2026-06-03T08:45:57Z",
+  "final_score": 68,
+  "raw_final_score": 74,
+  "band": "fair",
+  "policy_alignment_score": 85,
+  "raw_policy_alignment_score": 100,
+  "tracking_privacy_score": 90,
+  "confidence": 0.85,
+  "legal_coverage_score": 0.8,
+  "audit_coverage_score": 1.0,
+  "overall_alignment": "aligned",
+  "summary": "Google's privacy policy is comprehensive and aligns with the observed browser behavior, which shows minimal tracking and no unauthorized third-party data collection.",
+  "components": [
+    {
+      "id": "transparency",
+      "label": "Transparency and disclosure",
+      "score": 67,
+      "weight": 0.4,
+      "weighted_score": 26.8
+    },
+    {
+      "id": "consent_compliance",
+      "label": "Lawfulness and consent compliance",
+      "score": 90,
+      "weight": 0.2,
+      "weighted_score": 18.0
+    },
+    {
+      "id": "data_minimization",
+      "label": "Data minimization",
+      "score": 54,
+      "weight": 0.15,
+      "weighted_score": 8.1
+    },
+    {
+      "id": "profiling_risk",
+      "label": "Profiling and automated decision risk",
+      "score": 73,
+      "weight": 0.1,
+      "weighted_score": 7.3
+    },
+    {
+      "id": "third_party_sharing",
+      "label": "Third-party sharing and transfers",
+      "score": 94,
+      "weight": 0.1,
+      "weighted_score": 9.4
+    },
+    {
+      "id": "user_rights",
+      "label": "User rights coverage",
+      "score": 95,
+      "weight": 0.05,
+      "weighted_score": 4.75
+    }
+  ],
+  "findings": [
+    {
+      "id": "policy_alignment_1_transparency",
+      "topic": "transparency",
+      "status": "insufficient_audit",
+      "severity": "info",
+      "confidence": 1.0,
+      "penalty": 0.0,
+      "policy_claim": "The privacy policy provides detailed disclosures regarding data collection, usage, and user controls.",
+      "observed_behavior": "The policy is accessible and covers the necessary GDPR transparency requirements.",
+      "rationale": "The policy is comprehensive and matches the observed data practices.",
+      "legal_finding_ids": [
+        "p_user_protective_disclosures"
+      ],
+      "audit_signal_keys": [
+        "security_headers"
+      ]
+    },
+    {
+      "id": "policy_alignment_2_profiling",
+      "topic": "profiling",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 0.9,
+      "penalty": 0.0,
+      "policy_claim": "Google discloses the use of data for personalization, ads, and service improvement.",
+      "observed_behavior": "Minimal fingerprinting (deviceMemory) and standard telemetry observed, consistent with personalization claims.",
+      "rationale": "Observed behavior is consistent with the disclosed profiling activities.",
+      "legal_finding_ids": [
+        "e_behavioral_profiling"
+      ],
+      "audit_signal_keys": [
+        "fingerprint_events"
+      ]
+    },
+    {
+      "id": "policy_alignment_3_third_party_sharing",
+      "topic": "third_party_sharing",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 0.9,
+      "penalty": 0.0,
+      "policy_claim": "Google discloses sharing data with affiliates and trusted partners.",
+      "observed_behavior": "No third-party trackers were observed; network requests were limited to Google-owned domains.",
+      "rationale": "The site does not exhibit unauthorized third-party tracking, aligning with the policy's disclosure of controlled sharing.",
+      "legal_finding_ids": [
+        "e_cross_platform_sharing"
+      ],
+      "audit_signal_keys": [
+        "tracker_classifications",
+        "network_requests"
+      ]
+    },
+    {
+      "id": "policy_alignment_4_consent_quality",
+      "topic": "consent_quality",
+      "status": "aligned",
+      "severity": "info",
+      "confidence": 0.95,
+      "penalty": 0.0,
+      "policy_claim": "Google provides mechanisms for users to manage privacy settings and consent.",
+      "observed_behavior": "No tracking or cookie additions were observed after the reject interaction.",
+      "rationale": "The site respects the user's choice to reject consent, as no tracking activity increased post-rejection.",
+      "legal_finding_ids": [
+        "g_consent_withdrawal"
+      ],
+      "audit_signal_keys": [
+        "phase_diffs",
+        "phases"
+      ]
+    },
+    {
+      "id": "policy_alignment_5_international_data_transfers",
+      "topic": "international_data_transfers",
+      "status": "insufficient_audit",
+      "severity": "info",
+      "confidence": 1.0,
+      "penalty": 0.0,
+      "policy_claim": "Policy mentions international data transfers.",
+      "observed_behavior": "Audit signals cannot verify the physical location of data processing servers.",
+      "rationale": "Technical audit cannot confirm the destination of data transfers."
+    }
+  ],
+  "score_modifiers": [
+    {
+      "id": "severity_calibration_v2",
+      "label": "Observed policy issues weigh more heavily than a linear score drop.",
+      "amplify_policy_alignment_gap": 1.25,
+      "amplify_final_score_gap": 1.25
+    },
+    {
+      "id": "legal_coverage_missing_cookie_policy",
+      "label": "Cookie policy coverage is missing while tracking or storage signals were observed.",
+      "cap_policy_alignment_score": 85,
+      "cap_final_score": 89,
+      "cap_confidence": 0.85
+    }
+  ],
+  "llm_meta": {
+    "prompt_input_schema": "policy_compliance_input.v1",
+    "prompt_version": "policy-compliance-v1",
+    "stage": "policy_compliance",
+    "generation_mode": "structured",
+    "used_model": "gemini-3.1-flash-lite",
+    "primary_model": "gemini-3.1-flash-lite",
+    "model_chain": [
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-3-flash",
+      "gemini-3.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "api_outcome": "ok",
+    "retry_attempts": 0,
+    "fallback_chain_index": 0
+  }
+}

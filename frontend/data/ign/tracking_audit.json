@@ -1,0 +1,737 @@
+{
+  "schema_version": "tracking_audit.v4",
+  "target_url": "https://www.ign.com",
+  "final_url": "https://it.ign.com/",
+  "started_at": "2026-06-03T08:26:57.695+00:00",
+  "finished_at": "2026-06-03T08:27:28.905+00:00",
+  "duration_ms": 31209,
+  "phase": "pre_consent",
+  "network_requests": [
+    {
+      "domain": "www.ign.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "it.ign.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "sm.ign.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "assets1.ignimgs.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "sb.scorecardresearch.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "pg.ignimgs.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "ign-it.disqus.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "cmp.inmobi.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "cdn.jsdelivr.net",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "imasdk.googleapis.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "region1.analytics.google.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "stats.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "visit-server.inmobi-choice.io",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.google.it",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "api.cmp.inmobi.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "s0.2mdn.net",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "assets.ign.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.ign.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "it.ign.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "sm.ign.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "assets1.ignimgs.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "sb.scorecardresearch.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "cmp.inmobi.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "pg.ignimgs.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "ign-it.disqus.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "cdn.jsdelivr.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "imasdk.googleapis.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "s0.2mdn.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "assets.ign.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "region1.analytics.google.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "stats.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "visit-server.inmobi-choice.io",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.google.it",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "api.cmp.inmobi.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.ign.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "it.ign.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "sm.ign.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "assets1.ignimgs.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "sb.scorecardresearch.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "cmp.inmobi.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "pg.ignimgs.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "ign-it.disqus.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "cdn.jsdelivr.net",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "imasdk.googleapis.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "region1.analytics.google.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "stats.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "visit-server.inmobi-choice.io",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "www.google.it",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "s0.2mdn.net",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "assets.ign.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "api.cmp.inmobi.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "geoCC",
+      "domain": "www.ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "geoRC",
+      "domain": "www.ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "geoCC",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "_ga_RJT1117Z0T",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "_ga",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "_ga_G0Z2FQREVE",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "geoCC",
+      "domain": "www.ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "post_accept"
+    },
+    {
+      "name": "geoRC",
+      "domain": "www.ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "post_accept"
+    },
+    {
+      "name": "geoCC",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_ga_RJT1117Z0T",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_ga",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_ga_G0Z2FQREVE",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "geoCC",
+      "domain": "www.ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "post_reject"
+    },
+    {
+      "name": "geoRC",
+      "domain": "www.ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "post_reject"
+    },
+    {
+      "name": "geoCC",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "_ga_G0Z2FQREVE",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "_ga",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "_ga_RJT1117Z0T",
+      "domain": "ign.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    }
+  ],
+  "storage": {
+    "local_storage_count": 4,
+    "session_storage_count": 0,
+    "indexed_db_database_count": 0,
+    "cache_storage_count": 0,
+    "mutation_count": 21
+  },
+  "tracker_classifications": [
+    {
+      "domain": "cdn.jsdelivr.net",
+      "category": "cdn",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "region1.analytics.google.com",
+      "category": "analytics",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "category": "analytics",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "sb.scorecardresearch.com",
+      "category": "analytics",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "stats.g.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "category": "tag_manager",
+      "is_known_tracker": true
+    }
+  ],
+  "fingerprint_events": [
+    {
+      "api": "hardware.deviceMemory",
+      "count": 2,
+      "phase": "pre_consent"
+    },
+    {
+      "api": "hardware.deviceMemory",
+      "count": 2,
+      "phase": "post_accept"
+    },
+    {
+      "api": "hardware.deviceMemory",
+      "count": 2,
+      "phase": "post_reject"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "pre_consent"
+    },
+    {
+      "phase": "post_accept",
+      "consent_interaction": {
+        "success": false,
+        "status": "not_found"
+      }
+    },
+    {
+      "phase": "post_reject",
+      "consent_interaction": {
+        "success": false,
+        "status": "not_found"
+      }
+    }
+  ],
+  "phase_diffs": [
+    {
+      "compare_phase": "post_accept"
+    },
+    {
+      "compare_phase": "post_reject"
+    }
+  ],
+  "script_analysis": [
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "pre_consent"
+    },
+    {
+      "has_eval": false,
+      "has_function_constructor": true,
+      "has_document_write": false,
+      "phase": "pre_consent"
+    },
+    {
+      "has_eval": false,
+      "has_function_constructor": true,
+      "has_document_write": false,
+      "phase": "post_accept"
+    },
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "post_accept"
+    },
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "post_reject"
+    },
+    {
+      "has_eval": false,
+      "has_function_constructor": true,
+      "has_document_write": false,
+      "phase": "post_reject"
+    }
+  ],
+  "background_tracking": [
+    {
+      "kind": "fetch_keepalive",
+      "count": 2,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "sendBeacon",
+      "count": 2,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 5,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "tracking_pixel",
+      "count": 1,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "fetch_keepalive",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "sendBeacon",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 5,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "tracking_pixel",
+      "count": 1,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "fetch_keepalive",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "kind": "sendBeacon",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 5,
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "kind": "tracking_pixel",
+      "count": 1,
+      "party": "third_party",
+      "phase": "post_reject"
+    }
+  ],
+  "pii_findings": [
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "fd23c5e222862a63a622c6b01c4bac9b6647ecb47e8aa98428bbbb03ac12c84f",
+      "phase": "pre_consent"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "3877e5e615cc590f0a48fb82117959f6ebdbac619caf041b85f0740cf37cd87c",
+      "phase": "pre_consent"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "fd23c5e222862a63a622c6b01c4bac9b6647ecb47e8aa98428bbbb03ac12c84f",
+      "phase": "post_accept"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "3877e5e615cc590f0a48fb82117959f6ebdbac619caf041b85f0740cf37cd87c",
+      "phase": "post_accept"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "fd23c5e222862a63a622c6b01c4bac9b6647ecb47e8aa98428bbbb03ac12c84f",
+      "phase": "post_reject"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "3877e5e615cc590f0a48fb82117959f6ebdbac619caf041b85f0740cf37cd87c",
+      "phase": "post_reject"
+    }
+  ],
+  "security_headers": {
+    "status": 200,
+    "content_security_policy": "frame-ancestors 'self' *.ign.com *.ampproject.org *.zdbb.net *.disqus.com widgets.ign.com;"
+  }
+}

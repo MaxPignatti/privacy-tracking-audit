@@ -1,0 +1,452 @@
+{
+  "schema_version": "tracking_audit.v4",
+  "target_url": "https://www.aranzulla.it",
+  "final_url": "https://www.aranzulla.it/",
+  "started_at": "2026-06-03T08:37:46.796+00:00",
+  "finished_at": "2026-06-03T08:38:00.396+00:00",
+  "duration_ms": 13599,
+  "phase": "pre_consent",
+  "network_requests": [
+    {
+      "domain": "www.aranzulla.it",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "cdn.confiant-integrations.net",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "cdn.iubenda.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "cs.iubenda.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "idb.iubenda.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.aranzulla.it",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "cdn.confiant-integrations.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "cdn.iubenda.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "cs.iubenda.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "idb.iubenda.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "cpl.iubenda.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "ad.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "googleads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.google.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "region1.analytics.google.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "stats.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.google.it",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.aranzulla.it",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "cdn.confiant-integrations.net",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "cdn.iubenda.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "cs.iubenda.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "idb.iubenda.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "_iub_cs-281842-granular",
+      "domain": "aranzulla.it",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "euconsent-v2",
+      "domain": "aranzulla.it",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_iub_previous_preference_id",
+      "domain": "aranzulla.it",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_ga",
+      "domain": "aranzulla.it",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_gcl_au",
+      "domain": "aranzulla.it",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_ga_9D6DKK0Y09",
+      "domain": "aranzulla.it",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "_iub_cs-281842",
+      "domain": "aranzulla.it",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    }
+  ],
+  "storage": {
+    "local_storage_count": 1,
+    "session_storage_count": 0,
+    "indexed_db_database_count": 0,
+    "cache_storage_count": 0,
+    "mutation_count": 22
+  },
+  "tracker_classifications": [
+    {
+      "domain": "ad.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "googleads.g.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "pagead2.googlesyndication.com",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "region1.analytics.google.com",
+      "category": "analytics",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "region1.google-analytics.com",
+      "category": "analytics",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "securepubads.g.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "stats.g.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "www.googletagmanager.com",
+      "category": "tag_manager",
+      "is_known_tracker": true
+    }
+  ],
+  "fingerprint_events": [
+    {
+      "api": "canvas.getImageData",
+      "count": 38,
+      "phase": "pre_consent"
+    },
+    {
+      "api": "canvas.getImageData",
+      "count": 38,
+      "phase": "post_accept"
+    },
+    {
+      "api": "canvas.getImageData",
+      "count": 38,
+      "phase": "post_reject"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "pre_consent"
+    },
+    {
+      "phase": "post_accept",
+      "consent_interaction": {
+        "success": true,
+        "status": "success"
+      }
+    },
+    {
+      "phase": "post_reject",
+      "consent_interaction": {
+        "success": false,
+        "status": "not_found"
+      }
+    }
+  ],
+  "phase_diffs": [
+    {
+      "compare_phase": "post_accept",
+      "added_cookie_names": [
+        "_ga",
+        "_ga_9D6DKK0Y09",
+        "_gcl_au",
+        "_iub_cs-281842",
+        "_iub_cs-281842-granular",
+        "_iub_previous_preference_id",
+        "euconsent-v2"
+      ],
+      "added_cookie_domains": [
+        "aranzulla.it"
+      ],
+      "added_tracker_domains": [
+        "ad.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "region1.analytics.google.com",
+        "stats.g.doubleclick.net"
+      ]
+    },
+    {
+      "compare_phase": "post_reject"
+    }
+  ],
+  "script_analysis": [
+    {
+      "has_eval": false,
+      "has_function_constructor": true,
+      "has_document_write": false,
+      "phase": "pre_consent"
+    },
+    {
+      "has_eval": false,
+      "has_function_constructor": true,
+      "has_document_write": false,
+      "phase": "post_accept"
+    },
+    {
+      "has_eval": false,
+      "has_function_constructor": true,
+      "has_document_write": false,
+      "phase": "post_reject"
+    }
+  ],
+  "background_tracking": [
+    {
+      "kind": "fetch_keepalive",
+      "count": 2,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 1,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "tracking_pixel",
+      "count": 1,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "fetch_keepalive",
+      "count": 7,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "sendBeacon",
+      "count": 1,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 1,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "tracking_pixel",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "fetch_keepalive",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 1,
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "kind": "tracking_pixel",
+      "count": 1,
+      "party": "third_party",
+      "phase": "post_reject"
+    }
+  ],
+  "pii_findings": [
+    {
+      "pattern_type": "user_identifier",
+      "source": "query_param",
+      "field": "ep.ga_temp_client_id",
+      "sample_sha256": "9aad5986f03c97b486b9363300584c40d2007162723fd5e746beff1d4661d6d3",
+      "phase": "post_accept"
+    }
+  ],
+  "security_headers": {
+    "status": 200,
+    "referrer_policy": "strict-origin-when-cross-origin"
+  }
+}

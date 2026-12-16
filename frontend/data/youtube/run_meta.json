@@ -1,0 +1,13 @@
+{
+  "site_url": "https://www.youtube.com",
+  "label": "youtube",
+  "generated_at": "2026-05-30T13:41:08Z",
+  "legal_scan_mode": "deep",
+  "outputs": {
+    "legal_full": "data/youtube/legal_full.json",
+    "legal_compact": "data/youtube/legal_compact.json",
+    "tracking_audit": "data/youtube/tracking_audit.json",
+    "tracking_score": "data/youtube/tracking_score.json",
+    "policy_compliance_score": "data/youtube/policy_compliance_score.json"
+  }
+}

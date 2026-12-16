@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: pignattiterzi-scan-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    # Persist scan outputs across restarts (requires a persistent disk-enabled plan).
+    disks:
+      - name: scan-data
+        mountPath: /var/data
+        sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data
+      - key: PLAYWRIGHT_DOCKER
+        value: "1"
+      - key: TRACKING_AUDIT_SINGLE_PHASE
+        value: "1"
+      - key: TRACKING_AUDIT_TIMEOUT_MS
+        value: "60000"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: HF_TOKEN
+        sync: false

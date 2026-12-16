@@ -1,0 +1,122 @@
+{
+  "schema_version": "tracking_audit.v4",
+  "target_url": "https://example.com",
+  "final_url": "https://www.example.com/",
+  "started_at": "2026-05-30T12:00:00Z",
+  "finished_at": "2026-05-30T12:01:45Z",
+  "duration_ms": 105000,
+  "phase": "pre_consent",
+  "network_requests": [
+    { "domain": "www.example.com", "party": "first_party", "phase": "pre_consent" },
+    { "domain": "cdn.example.com", "party": "first_party", "phase": "pre_consent" },
+    { "domain": "ads.example.net", "party": "third_party", "phase": "pre_consent" },
+    { "domain": "analytics.example.net", "party": "third_party", "phase": "pre_consent" },
+    { "domain": "tagmanager.example.net", "party": "third_party", "phase": "post_accept" },
+    { "domain": "analytics.example.net", "party": "third_party", "phase": "post_reject" }
+  ],
+  "cookies": [
+    {
+      "name": "session_id",
+      "domain": "www.example.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "ad_id",
+      "domain": "ads.example.net",
+      "secure": false,
+      "same_site": "None",
+      "party": "third_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "_ga",
+      "domain": "analytics.example.net",
+      "secure": true,
+      "same_site": "None",
+      "party": "third_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    }
+  ],
+  "storage": {
+    "local_storage_count": 3,
+    "session_storage_count": 1,
+    "indexed_db_database_count": 0,
+    "cache_storage_count": 1,
+    "mutation_count": 5
+  },
+  "tracker_classifications": [
+    {
+      "domain": "ads.example.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "analytics.example.net",
+      "category": "analytics",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "tagmanager.example.net",
+      "category": "tag_manager",
+      "is_known_tracker": true
+    },
+    {
+      "domain": "static.hotjar.com",
+      "category": "session_replay",
+      "is_known_tracker": true
+    }
+  ],
+  "fingerprint_events": [
+    { "api": "canvas.toDataURL", "count": 2, "phase": "pre_consent" },
+    { "api": "AudioContext", "count": 1, "phase": "pre_consent" }
+  ],
+  "phases": [
+    { "phase": "initial_visit" },
+    { "phase": "pre_consent", "consent_interaction": { "success": false, "status": "banner_visible" } },
+    { "phase": "post_accept", "consent_interaction": { "success": true, "status": "accepted" } },
+    { "phase": "post_reject", "consent_interaction": { "success": true, "status": "rejected" } }
+  ],
+  "phase_diffs": [
+    {
+      "compare_phase": "post_reject",
+      "added_cookie_names": ["_ga"],
+      "added_cookie_domains": ["analytics.example.net"],
+      "added_tracker_domains": ["analytics.example.net"]
+    }
+  ],
+  "script_analysis": [
+    { "has_eval": false, "has_function_constructor": true, "has_document_write": false, "phase": "pre_consent" },
+    { "has_eval": true, "has_function_constructor": false, "has_document_write": false, "phase": "pre_consent" }
+  ],
+  "background_tracking": [
+    { "kind": "sendBeacon", "count": 3, "party": "third_party", "phase": "pre_consent" },
+    { "kind": "fetch", "count": 12, "party": "first_party", "phase": "pre_consent" }
+  ],
+  "permission_events": [
+    { "permission_type": "notifications", "count": 1, "phase": "pre_consent" }
+  ],
+  "pii_findings": [
+    {
+      "pattern_type": "email",
+      "source": "query_param",
+      "field": "email",
+      "sample_sha256": "a3f2…demo",
+      "phase": "pre_consent"
+    }
+  ],
+  "security_headers": {
+    "status": 200,
+    "content_security_policy": "default-src 'self'; script-src 'self' *.example.net",
+    "referrer_policy": "strict-origin-when-cross-origin"
+  },
+  "session_replay": [
+    { "technology": "Hotjar", "phase": "pre_consent" }
+  ],
+  "errors": []
+}

@@ -1,0 +1,291 @@
+{
+  "schema_version": "tracking_audit.v4",
+  "target_url": "https://www.google.com",
+  "final_url": "https://www.google.com/",
+  "started_at": "2026-06-03T08:45:19.221+00:00",
+  "finished_at": "2026-06-03T08:45:39.061+00:00",
+  "duration_ms": 19839,
+  "phase": "pre_consent",
+  "network_requests": [
+    {
+      "domain": "www.google.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "ogads-pa.clients6.google.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "play.google.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.google.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "ogads-pa.clients6.google.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "play.google.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "consent.google.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.google.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "ogads-pa.clients6.google.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "play.google.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "consent.google.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "AEC",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "__Secure-ENID",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "AEC",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "SOCS",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "NID",
+      "domain": "google.com",
+      "secure": false,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "AEC",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "SOCS",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "__Secure-ENID",
+      "domain": "google.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    }
+  ],
+  "storage": {
+    "local_storage_count": 1,
+    "session_storage_count": 3,
+    "indexed_db_database_count": 0,
+    "cache_storage_count": 0,
+    "mutation_count": 84
+  },
+  "fingerprint_events": [
+    {
+      "api": "hardware.deviceMemory",
+      "count": 1,
+      "phase": "pre_consent"
+    },
+    {
+      "api": "hardware.deviceMemory",
+      "count": 1,
+      "phase": "post_accept"
+    },
+    {
+      "api": "hardware.deviceMemory",
+      "count": 1,
+      "phase": "post_reject"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "pre_consent"
+    },
+    {
+      "phase": "post_accept",
+      "consent_interaction": {
+        "success": true,
+        "status": "success"
+      }
+    },
+    {
+      "phase": "post_reject",
+      "consent_interaction": {
+        "success": true,
+        "status": "success"
+      }
+    }
+  ],
+  "phase_diffs": [
+    {
+      "compare_phase": "post_accept",
+      "added_cookie_names": [
+        "NID",
+        "SOCS"
+      ]
+    },
+    {
+      "compare_phase": "post_reject",
+      "added_cookie_names": [
+        "SOCS"
+      ]
+    }
+  ],
+  "script_analysis": [
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "pre_consent"
+    },
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "post_accept"
+    },
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "post_reject"
+    }
+  ],
+  "background_tracking": [
+    {
+      "kind": "sendBeacon",
+      "count": 12,
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "sendBeacon",
+      "count": 14,
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "sendBeacon",
+      "count": 14,
+      "party": "first_party",
+      "phase": "post_reject"
+    }
+  ],
+  "pii_findings": [
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "c76d9d7a8ae0fff73132dabc3dd2f4aeacadeb931563dcd04ac96633fd2011eb",
+      "phase": "pre_consent"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "e237ea61cf712204db326dacc39179ab4b708f38aaa6966eb2645b648b8ddfed",
+      "phase": "post_accept"
+    },
+    {
+      "pattern_type": "persistent_uuid",
+      "source": "post_data",
+      "sample_sha256": "1c9af7c5de29535fe1405499402d7fb6126f7be32c882c7d57ae67d2ef81cf01",
+      "phase": "post_reject"
+    }
+  ],
+  "security_headers": {
+    "status": 200
+  }
+}

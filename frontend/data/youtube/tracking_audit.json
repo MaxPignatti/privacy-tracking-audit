@@ -1,0 +1,516 @@
+{
+  "schema_version": "tracking_audit.v4",
+  "target_url": "https://www.youtube.com",
+  "final_url": "https://www.youtube.com/",
+  "started_at": "2026-05-30T13:39:34.761+00:00",
+  "finished_at": "2026-05-30T13:40:09.669+00:00",
+  "duration_ms": 34908,
+  "phase": "pre_consent",
+  "network_requests": [
+    {
+      "domain": "www.youtube.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "i.ytimg.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "accounts.google.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.google.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "rr5---sn-q4fl6nsr.googlevideo.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "youtube.com",
+      "party": "first_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "domain": "www.youtube.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "i.ytimg.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "accounts.google.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.google.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "rr5---sn-q4fl6n6s.googlevideo.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "youtube.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "consent.youtube.com",
+      "party": "first_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "googleads.g.doubleclick.net",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "rr2---sn-q4fl6nsy.googlevideo.com",
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "domain": "www.youtube.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "i.ytimg.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "accounts.google.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "www.google.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "rr5---sn-q4fl6n6s.googlevideo.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "youtube.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "party": "third_party",
+      "phase": "post_reject"
+    },
+    {
+      "domain": "consent.youtube.com",
+      "party": "first_party",
+      "phase": "post_reject"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "YSC",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "__Secure-YEC",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "PREF",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "__Secure-YENID",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "pre_consent"
+    },
+    {
+      "name": "YSC",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "post_accept"
+    },
+    {
+      "name": "PREF",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "SOCS",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "VISITOR_INFO1_LIVE",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "__Secure-YNID",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "GPS",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_accept"
+    },
+    {
+      "name": "YSC",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "session",
+      "phase": "post_reject"
+    },
+    {
+      "name": "VISITOR_PRIVACY_METADATA",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "None",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "PREF",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "__Secure-YENID",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "SOCS",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    },
+    {
+      "name": "__Secure-YEC",
+      "domain": "youtube.com",
+      "secure": true,
+      "same_site": "Lax",
+      "party": "first_party",
+      "lifetime": "persistent",
+      "phase": "post_reject"
+    }
+  ],
+  "storage": {
+    "local_storage_count": 5,
+    "session_storage_count": 4,
+    "indexed_db_database_count": 8,
+    "cache_storage_count": 1,
+    "mutation_count": 145
+  },
+  "tracker_classifications": [
+    {
+      "domain": "googleads.g.doubleclick.net",
+      "category": "advertising",
+      "is_known_tracker": true
+    }
+  ],
+  "fingerprint_events": [
+    {
+      "api": "hardware.deviceMemory",
+      "count": 9,
+      "phase": "pre_consent"
+    },
+    {
+      "api": "hardware.hardwareConcurrency",
+      "count": 2,
+      "phase": "pre_consent"
+    },
+    {
+      "api": "webgl.getParameter",
+      "count": 1,
+      "phase": "pre_consent"
+    },
+    {
+      "api": "hardware.deviceMemory",
+      "count": 6,
+      "phase": "post_accept"
+    },
+    {
+      "api": "hardware.hardwareConcurrency",
+      "count": 1,
+      "phase": "post_accept"
+    },
+    {
+      "api": "hardware.deviceMemory",
+      "count": 9,
+      "phase": "post_reject"
+    },
+    {
+      "api": "hardware.hardwareConcurrency",
+      "count": 2,
+      "phase": "post_reject"
+    },
+    {
+      "api": "webgl.getParameter",
+      "count": 1,
+      "phase": "post_reject"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "pre_consent"
+    },
+    {
+      "phase": "post_accept",
+      "consent_interaction": {
+        "success": true,
+        "status": "success"
+      }
+    },
+    {
+      "phase": "post_reject",
+      "consent_interaction": {
+        "success": true,
+        "status": "success"
+      }
+    }
+  ],
+  "phase_diffs": [
+    {
+      "compare_phase": "post_accept",
+      "added_cookie_names": [
+        "GPS",
+        "SOCS",
+        "VISITOR_INFO1_LIVE",
+        "__Secure-ROLLOUT_TOKEN",
+        "__Secure-YNID"
+      ],
+      "added_tracker_domains": [
+        "googleads.g.doubleclick.net"
+      ]
+    },
+    {
+      "compare_phase": "post_reject",
+      "added_cookie_names": [
+        "SOCS"
+      ]
+    }
+  ],
+  "script_analysis": [
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "pre_consent"
+    },
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "post_accept"
+    },
+    {
+      "has_eval": true,
+      "has_function_constructor": false,
+      "has_document_write": false,
+      "phase": "post_reject"
+    }
+  ],
+  "background_tracking": [
+    {
+      "kind": "hidden_iframe",
+      "count": 2,
+      "party": "third_party",
+      "phase": "pre_consent"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_accept"
+    },
+    {
+      "kind": "hidden_iframe",
+      "count": 2,
+      "party": "third_party",
+      "phase": "post_reject"
+    }
+  ],
+  "pii_findings": [
+    {
+      "pattern_type": "user_identifier",
+      "source": "request_header",
+      "field": "x-goog-eom-visitor-id",
+      "sample_sha256": "701382144a63d95d14724534473a18527f073876e0e53d851f5c81c6fc1f2523",
+      "phase": "pre_consent"
+    },
+    {
+      "pattern_type": "user_identifier",
+      "source": "request_header",
+      "field": "x-goog-eom-visitor-id",
+      "sample_sha256": "b03b582679aeb7d786b3042202029e9d2a44d43b9632958bc941ce94aa688297",
+      "phase": "post_accept"
+    },
+    {
+      "pattern_type": "user_identifier",
+      "source": "request_header",
+      "field": "x-goog-visitor-id",
+      "sample_sha256": "fd6522fcc05aca95d27fa7bbf8e159d5e40d9b170fc5c19132ae76d384c8f773",
+      "phase": "post_accept"
+    },
+    {
+      "pattern_type": "user_identifier",
+      "source": "request_header",
+      "field": "x-goog-eom-visitor-id",
+      "sample_sha256": "d8302333349d069bf0a7aa27a37be926cf7f114fbd0f5116e6e8089b1553912b",
+      "phase": "post_reject"
+    }
+  ],
+  "security_headers": {
+    "status": 200,
+    "content_security_policy": "script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.youtube.com https://*.google.com https://*.gstatic.com https://youtube.com https://www.youtube.com https://google.com https://*.doubleclick.net https://*.googleapis.com https://www.googleadservices.com https://tpc.googlesyndication.com https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://www-onepick-opensocial.googleusercontent.com;report-uri https://csp.withgoogle.com/csp/youtube_main/allowlist, base-uri 'self';object-src 'none';script-src 'report-sample' 'nonce-m_MlZ674VCHE4BPXhyrK9Q' 'unsafe-inline' 'strict-dynamic' https: http: 'unsafe-eval';report-uri https://csp.withgoogle.com/csp/youtube_main/strict, require-trusted-types-for 'script'"
+  },
+  "errors": [
+    {
+      "stage": "post_accept:network_collection",
+      "message": "script body collection failed for https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.kevlar_base.en_US.W0NykZNlb6I.es5.O/am=AAAAAAQAIABI/d=1/exm=De8mUc,QlbBce,kevlar_base_module,kevlar_base_sync_mod_chunk,kevlar_main_module/ed=1/br=1/rs=AGKMywEl8NoA2LwrzUsqy9hoVfZ6U5zPwg/m=yTIahe: Response.body: Target page, context or browser has been closed",
+      "timestamp": "2026-05-30T13:40:00.899+00:00"
+    }
+  ]
+}

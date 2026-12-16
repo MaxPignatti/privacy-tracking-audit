@@ -1,0 +1,85 @@
+{
+  "schema_version": "tracking_score.v2",
+  "source_schema_version": "tracking_audit.v4",
+  "target_url": "https://www.google.com",
+  "final_url": "https://www.google.com/",
+  "generated_at": "2026-06-03T08:45:39Z",
+  "privacy_score": 90,
+  "band": "excellent",
+  "confidence": 1.0,
+  "components": [
+    {
+      "id": "consent_phase_behavior",
+      "label": "Consent & phase behavior",
+      "max_penalty": 25.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "tracker_exposure",
+      "label": "Third-party/tracker exposure",
+      "max_penalty": 20.0,
+      "penalty": 2.0
+    },
+    {
+      "id": "identifiability",
+      "label": "Identifiability & data leakage",
+      "max_penalty": 20.0,
+      "penalty": 2.0
+    },
+    {
+      "id": "storage_cookies",
+      "label": "Storage/cookie practices",
+      "max_penalty": 15.0,
+      "penalty": 0.0
+    },
+    {
+      "id": "security_safeguards",
+      "label": "Security/privacy safeguards",
+      "max_penalty": 10.0,
+      "penalty": 3.5
+    },
+    {
+      "id": "background_scripts",
+      "label": "Background/script behavior",
+      "max_penalty": 10.0,
+      "penalty": 2.25
+    }
+  ],
+  "findings": [
+    {
+      "id": "trackers_heuristic_telemetry_domains",
+      "component": "tracker_exposure",
+      "severity": "medium",
+      "penalty": 2.0,
+      "label": "Telemetry-like collection endpoints observed"
+    },
+    {
+      "id": "identifiability_pii_patterns",
+      "component": "identifiability",
+      "severity": "medium",
+      "penalty": 1.5,
+      "label": "Potential personal-data patterns in network data"
+    },
+    {
+      "id": "identifiability_fingerprinting_apis",
+      "component": "identifiability",
+      "severity": "medium",
+      "penalty": 0.5,
+      "label": "Fingerprinting-related browser APIs used"
+    },
+    {
+      "id": "security_missing_headers",
+      "component": "security_safeguards",
+      "severity": "medium",
+      "penalty": 3.5,
+      "label": "Privacy/security headers missing"
+    },
+    {
+      "id": "background_script_risk_patterns",
+      "component": "background_scripts",
+      "severity": "medium",
+      "penalty": 2.25,
+      "label": "Risky script patterns observed"
+    }
+  ]
+}
